@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>國小數學 6上 第7單元：速率｜動畫與互動練習網</title>
+    <style>
+      :root {
+        --bg: #f0f7ff;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --ink: #1e293b;
+        --muted: #64748b;
+        --primary: #0284c7;
+        --primary-light: #e0f2fe;
+        --accent: #f59e0b;
+        --accent-light: #fef3c7;
+        --success: #10b981;
+        --success-light: #d1fae5;
+        --danger: #f43f5e;
+        --danger-light: #ffe4e6;
+        --border: #cbd5e1;
+        --radius: 20px;
+        --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+
+      header {
+        background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+        color: #ffffff;
+        padding: 28px 20px 24px;
+        text-align: center;
+        box-shadow: 0 4px 16px rgba(3, 105, 161, 0.25);
+      }
+
+      header h1 {
+        margin: 0 0 8px 0;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        letter-spacing: 0.5px;
+      }
+
+      header p {
+        margin: 0;
+        opacity: 0.92;
+        font-size: 1rem;
+      }
+
+      .score-bar {
+        max-width: 960px;
+        margin: 18px auto 0;
+        background: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(8px);
+        border-radius: 999px;
+        padding: 10px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-weight: 700;
+      }
+
+      .progress-track {
+        flex: 1;
+        min-width: 160px;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: #fde047;
+        border-radius: 999px;
+        transition: width 0.4s ease;
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 24px auto 60px;
+        padding: 0 16px;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      @media (max-width: 680px) {
+        .tabs {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .tab-btn {
+        border: 2px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 16px;
+        padding: 14px 16px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      }
+
+      .tab-btn:hover {
+        border-color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      .tab-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #ffffff;
+        box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+      }
+
+      .tab-badge {
+        font-size: 0.85rem;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.08);
+      }
+
+      .tab-btn.active .tab-badge {
+        background: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+      }
+
+      .unit-panel {
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .unit-panel.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin-bottom: 24px;
+        box-shadow: var(--shadow);
+        border: 1px solid #e2e8f0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 16px 0;
+        font-size: 1.3rem;
+        color: #0f172a;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        background: var(--primary-light);
+        color: var(--primary);
+      }
+
+      .pill-amber {
+        background: var(--accent-light);
+        color: #b45309;
+      }
+
+      .pill-green {
+        background: var(--success-light);
+        color: #047857;
+      }
+
+      .formula-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .formula-chip {
+        background: var(--surface-soft);
+        border: 2px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 12px 16px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+
+      .video-wrapper {
+        position: relative;
+        width: 100%;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #0f172a;
+        aspect-ratio: 16 / 9;
+        margin-bottom: 16px;
+      }
+
+      video {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .examples-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 14px;
+      }
+
+      .example-mini {
+        background: #f8fafc;
+        border-left: 5px solid var(--primary);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 0.95rem;
+      }
+
+      .example-mini strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #0369a1;
+      }
+
+      .question-card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 22px 24px;
+        margin-bottom: 18px;
+        box-shadow: var(--shadow);
+        border: 2px solid #e2e8f0;
+        transition: border-color 0.25s ease;
+      }
+
+      .question-card.solved {
+        border-color: var(--success);
+        background: #fcfffd;
+      }
+
+      .q-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .q-num {
+        font-weight: 800;
+        color: var(--primary);
+        font-size: 1.05rem;
+      }
+
+      .speak-btn {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        color: #334155;
+        font-weight: 600;
+      }
+
+      .speak-btn:hover {
+        background: #e2e8f0;
+      }
+
+      .q-text {
+        font-size: 1.12rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: #0f172a;
+      }
+
+      .answer-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .ans-input {
+        width: 150px;
+        padding: 10px 14px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .ans-input:focus {
+        border-color: var(--primary);
+      }
+
+      .unit-label {
+        font-weight: 700;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .choice-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .choice-btn {
+        padding: 10px 18px;
+        border-radius: 12px;
+        border: 2px solid var(--border);
+        background: #ffffff;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+
+      .choice-btn:hover {
+        border-color: var(--primary);
+        background: var(--primary-light);
+      }
+
+      .choice-btn.selected {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 12px;
+        padding: 10px 18px;
+        font-size: 0.98rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s, opacity 0.15s;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .btn-hint {
+        background: var(--accent-light);
+        color: #92400e;
+      }
+
+      .btn-steps {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+      }
+
+      .feedback {
+        margin-top: 12px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-weight: 700;
+        display: none;
+      }
+
+      .feedback.ok {
+        display: block;
+        background: var(--success-light);
+        color: #065f46;
+      }
+
+      .feedback.err {
+        display: block;
+        background: var(--danger-light);
+        color: #9f1239;
+      }
+
+      .hint-box {
+        display: none;
+        margin-top: 12px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #92400e;
+        font-size: 0.96rem;
+      }
+
+      .steps-box {
+        display: none;
+        margin-top: 14px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: #f8fafc;
+        border: 2px solid #cbd5e1;
+      }
+
+      .steps-box h4 {
+        margin: 0 0 10px 0;
+        color: #0369a1;
+        font-size: 1.02rem;
+      }
+
+      .step-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-size: 0.98rem;
+      }
+
+      .step-badge {
+        flex-shrink: 0;
+        background: var(--primary);
+        color: #ffffff;
+        font-size: 0.8rem;
+        font-weight: 800;
+        padding: 2px 9px;
+        border-radius: 999px;
+        margin-top: 2px;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🚀 國小數學 6上 第 7 單元：速率</h1>
+      <p>先看動畫影片學例題，再挑戰互動練習題，每題都有詳細步驟與解題方法！</p>
+      <div class="score-bar">
+        <span>⭐ 學習進度：<span id="solved-count">0</span> / 12 題完成</span>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="star-display">加油！拿滿 12 顆星 ⭐</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-unit="7-1">
+          <span>7-1 秒速、分速、時速</span>
+          <span class="tab-badge" id="badge-7-1">0/4</span>
+        </button>
+        <button class="tab-btn" data-unit="7-2">
+          <span>7-2 速率單位的換算</span>
+          <span class="tab-badge" id="badge-7-2">0/4</span>
+        </button>
+        <button class="tab-btn" data-unit="7-3">
+          <span>7-3 速率的應用</span>
+          <span class="tab-badge" id="badge-7-3">0/4</span>
+        </button>
+      </div>
+
+      <div id="app-content"></div>
+    </main>
+
+    <footer>
+      依據 115 學年度國小數學 6 上第 7 單元課本與習作編製｜純前端互動教學網頁
+    </footer>
+
+    <script>
+      const UNITS = [
+        {
+          id: "7-1",
+          title: "7-1 秒速、分速、時速",
+          video: "assets/video-7-1.mp4",
+          formulas: [
+            "求速率：距離 ÷ 時間 ＝ 速率",
+            "求距離：速率 × 時間 ＝ 距離",
+            "求時間：距離 ÷ 速率 ＝ 時間"
+          ],
+          examples: [
+            {
+              title: "例題 1（課本 P.97）",
+              desc: "振豪騎 YouBike 從公園到捷運站，距離 3000 公尺花了 12 分鐘。用 3000 ÷ 12 ＝ 250 公尺∕分。"
+            },
+            {
+              title: "例題 2（課本 P.98～99）",
+              desc: "臺北到花蓮 160 公里開車花了 2.5 小時，時速 ＝ 160 ÷ 2.5 ＝ 64 公里∕時；開 4 小時可開 64 × 4 ＝ 256 公里。"
+            }
+          ],
+          questions: [
+            {
+              id: "7-1-q1",
+              type: "number",
+              text: "1. 鴕鳥跑 180 公尺花了 10 秒鐘，平均秒速是幾公尺？",
+              unit: "公尺∕秒",
+              answer: 18,
+              hint: "想一想：要求「秒速」，就是求「平均 1 秒鐘跑幾公尺」，要用距離除以時間喔！",
+              steps: [
+                { label: "步驟 1：找已知條件", text: "距離 ＝ 180 公尺，時間 ＝ 10 秒鐘。" },
+                { label: "步驟 2：選用公式", text: "速率 ＝ 距離 ÷ 時間。" },
+                { label: "步驟 3：列式計算", text: "180 ÷ 10 ＝ 18（公尺∕秒）。" },
+                { label: "步驟 4：寫出答案", text: "平均秒速是 18 公尺。" }
+              ]
+            },
+            {
+              id: "7-1-q2",
+              type: "choice",
+              text: "2. 小森 12 秒鐘跑 33.6 公尺，小林 8 秒鐘跑 27.2 公尺，誰跑得比較快？",
+              choices: ["小森", "小林", "兩人一樣快"],
+              answer: "小林",
+              hint: "兩人的距離和時間都不同，先分別算出兩人的「秒速」，再比較大小！",
+              steps: [
+                { label: "步驟 1：算小森秒速", text: "33.6 ÷ 12 ＝ 2.8 公尺∕秒。" },
+                { label: "步驟 2：算小林秒速", text: "27.2 ÷ 8 ＝ 3.4 公尺∕秒。" },
+                { label: "步驟 3：比較快慢", text: "3.4 公尺∕秒 ＞ 2.8 公尺∕秒。" },
+                { label: "步驟 4：寫出答案", text: "小林跑得比較快。" }
+              ]
+            },
+            {
+              id: "7-1-q3",
+              type: "number",
+              text: "3. 爸爸在高速公路上以時速 85 公里開了 2.5 小時，爸爸共開了幾公里？",
+              unit: "公里",
+              answer: 212.5,
+              hint: "已知「速率」和「時間」，要求「總距離」，記得用乘法喔！",
+              steps: [
+                { label: "步驟 1：找已知條件", text: "速率 ＝ 85 公里∕時，時間 ＝ 2.5 小時。" },
+                { label: "步驟 2：選用公式", text: "距離 ＝ 速率 × 時間。" },
+                { label: "步驟 3：列式計算", text: "85 × 2.5 ＝ 212.5（公里）。" },
+                { label: "步驟 4：寫出答案", text: "爸爸共開了 212.5 公里。" }
+              ]
+            },
+            {
+              id: "7-1-q4",
+              type: "number",
+              text: "4. 公園外圍一圈長 1000 公尺，駿豪以分速 200 公尺跑一圈，需要花幾分鐘？",
+              unit: "分鐘",
+              answer: 5,
+              hint: "已知「距離」和「速率」，要求「時間」，要用距離除以速率！",
+              steps: [
+                { label: "步驟 1：找已知條件", text: "距離 ＝ 1000 公尺，分速 ＝ 200 公尺∕分。" },
+                { label: "步驟 2：選用公式", text: "時間 ＝ 距離 ÷ 速率。" },
+                { label: "步驟 3：列式計算", text: "1000 ÷ 200 ＝ 5（分鐘）。" },
+                { label: "步驟 4：寫出答案", text: "需要花 5 分鐘。" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "7-2",
+          title: "7-2 速率單位的換算",
+          video: "assets/video-7-2.mp4",
+          formulas: [
+            "1 公里 ＝ 1000 公尺",
+            "時速 ÷ 60 ＝ 分速",
+            "分速 ÷ 60 ＝ 秒速"
+          ],
+          examples: [
+            {
+              title: "例題 1（課本 P.101）",
+              desc: "高鐵時速 288 公里換成分速：288 公里∕時 ＝ 288000 公尺∕時 → 288000 ÷ 60 ＝ 4800 公尺∕分。"
+            },
+            {
+              title: "例題 2（課本 P.102）",
+              desc: "建業時速 75 公里 vs 米恩分速 1200 公尺：75000 ÷ 60 ＝ 1250 公尺∕分 ＞ 1200 公尺∕分，建業較快。"
+            }
+          ],
+          questions: [
+            {
+              id: "7-2-q1",
+              type: "number",
+              text: "1. 120 公里∕時 ＝（　　）公里∕分",
+              unit: "公里∕分",
+              answer: 2,
+              hint: "距離單位都是公里不用換，只要把 1 小時換成 60 分鐘（除以 60）就好囉！",
+              steps: [
+                { label: "步驟 1：觀察單位", text: "距離都是「公里」，時間從「小時」換成「分鐘」。" },
+                { label: "步驟 2：換算規則", text: "1 小時 ＝ 60 分鐘，所以時速 ÷ 60 ＝ 分速。" },
+                { label: "步驟 3：列式計算", text: "120 ÷ 60 ＝ 2（公里∕分）。" },
+                { label: "步驟 4：寫出答案", text: "2 公里∕分。" }
+              ]
+            },
+            {
+              id: "7-2-q2",
+              type: "number",
+              text: "2. 1440 公尺∕分 ＝（　　）公尺∕秒",
+              unit: "公尺∕秒",
+              answer: 24,
+              hint: "距離單位都是公尺不變，1 分鐘 ＝ 60 秒鐘，把分速除以 60 即可！",
+              steps: [
+                { label: "步驟 1：觀察單位", text: "距離都是「公尺」，時間從「分鐘」換成「秒鐘」。" },
+                { label: "步驟 2：換算規則", text: "1 分鐘 ＝ 60 秒鐘，分速 ÷ 60 ＝ 秒速。" },
+                { label: "步驟 3：列式計算", text: "1440 ÷ 60 ＝ 24（公尺∕秒）。" },
+                { label: "步驟 4：寫出答案", text: "24 公尺∕秒。" }
+              ]
+            },
+            {
+              id: "7-2-q3",
+              type: "number",
+              text: "3. 7.2 公里∕時 ＝（　　）公尺∕秒",
+              unit: "公尺∕秒",
+              answer: 2,
+              hint: "一次只換一個單位：先把 7.2 公里換成公尺（× 1000），再除以 60 變分速，再除以 60 變秒速！",
+              steps: [
+                { label: "步驟 1：先換距離單位", text: "7.2 公里 ＝ 7.2 × 1000 ＝ 7200 公尺，所以是 7200 公尺∕時。" },
+                { label: "步驟 2：換成分速", text: "7200 ÷ 60 ＝ 120 公尺∕分。" },
+                { label: "步驟 3：換成秒速", text: "120 ÷ 60 ＝ 2 公尺∕秒。" },
+                { label: "步驟 4：寫出答案", text: "2 公尺∕秒。" }
+              ]
+            },
+            {
+              id: "7-2-q4",
+              type: "choice",
+              text: "4. 海豚游泳的速率是 0.5 公里∕分，飛魚游泳的速率是 10 公尺∕秒，哪一種動物比較快？",
+              choices: ["海豚", "飛魚", "一樣快"],
+              answer: "飛魚",
+              hint: "先把海豚的 0.5 公里∕分換算成「公尺∕分」（500 公尺∕分），再和飛魚的秒速統一單位比較！",
+              steps: [
+                { label: "步驟 1：換算海豚速率", text: "0.5 公里∕分 ＝ 500 公尺∕分。" },
+                { label: "步驟 2：換算飛魚速率", text: "飛魚 1 秒游 10 公尺，1 分鐘（60 秒）游 10 × 60 ＝ 600 公尺∕分。" },
+                { label: "步驟 3：比較同單位", text: "600 公尺∕分 ＞ 500 公尺∕分。" },
+                { label: "步驟 4：寫出答案", text: "飛魚游泳的速率比較快。" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "7-3",
+          title: "7-3 速率的應用",
+          video: "assets/video-7-3.mp4",
+          formulas: [
+            "平均速率 ＝ 總距離 ÷ 總時間",
+            "同地同向：相距 ＝ 速率差 × 時間",
+            "相向 / 反向：相遇時間 ＝ 總距離 ÷ 速率和"
+          ],
+          examples: [
+            {
+              title: "例題 1（課本 P.103）",
+              desc: "山路長 6 公里，上山 3.8 小時、下山 2.2 小時。總距離 ＝ 6+6 ＝ 12 公里，總時間 ＝ 3.8+2.2 ＝ 6 小時，平均速率 ＝ 12 ÷ 6 ＝ 2 公里∕時。"
+            },
+            {
+              title: "例題 2（課本 P.105）",
+              desc: "甲乙相距 108 公里，晉瑄 21 km/h、正成 15 km/h 相向而行。每小時縮短 21+15 ＝ 36 公里，108 ÷ 36 ＝ 3 小時後相遇。"
+            }
+          ],
+          questions: [
+            {
+              id: "7-3-q1",
+              type: "number",
+              text: "1. 甲、乙兩地相距 60 公里，乙、丙兩地相距 90 公里。爸爸從甲地到乙地花了 1 小時，從乙地到丙地花了 2 小時，從甲地到丙地的平均速率是幾公里∕時？",
+              unit: "公里∕時",
+              answer: 50,
+              hint: "平均速率一定要用「總距離 ÷ 總時間」！先算出甲到丙一共多少公里、花了幾小時。",
+              steps: [
+                { label: "步驟 1：算總距離", text: "60 ＋ 90 ＝ 150（公里）。" },
+                { label: "步驟 2：算總時間", text: "1 ＋ 2 ＝ 3（小時）。" },
+                { label: "步驟 3：算平均速率", text: "150 ÷ 3 ＝ 50（公里∕時）。" },
+                { label: "步驟 4：寫出答案", text: "平均速率是 50 公里∕時。" }
+              ]
+            },
+            {
+              id: "7-3-q2",
+              type: "number",
+              text: "2. 柏辰以時速 50 公里從甲地開到乙地花了 1.5 小時，回程以時速 75 公里返回甲地，來回的平均速率是幾公里∕時？",
+              unit: "公里∕時",
+              answer: 60,
+              hint: "千萬不能 (50+75)÷2！先算出單程距離，再分別找出「來回總距離」和「來回總時間」。",
+              steps: [
+                { label: "步驟 1：算單程距離", text: "50 × 1.5 ＝ 75（公里），所以來回總距離 ＝ 75 × 2 ＝ 150 公里。" },
+                { label: "步驟 2：算回程時間", text: "75 ÷ 75 ＝ 1（小時）。" },
+                { label: "步驟 3：算總時間", text: "去程 1.5 ＋ 回程 1 ＝ 2.5（小時）。" },
+                { label: "步驟 4：算平均速率", text: "150 ÷ 2.5 ＝ 60（公里∕時）。" }
+              ]
+            },
+            {
+              id: "7-3-q3",
+              type: "number",
+              text: "3. 裕玲跑步分速是 85 公尺，榮彥跑步分速是 106 公尺，兩人同時同地同方向出發，10 分鐘後兩人相距幾公尺？",
+              unit: "公尺",
+              answer: 210,
+              hint: "兩人「同方向」跑，先算每 1 分鐘兩人拉開幾公尺（快減慢），再乘以 10 分鐘！",
+              steps: [
+                { label: "步驟 1：算 1 分鐘差距", text: "106 － 85 ＝ 21（公尺）。" },
+                { label: "步驟 2：算 10 分鐘差距", text: "21 × 10 ＝ 210（公尺）。" },
+                { label: "步驟 3：寫出答案", text: "10 分鐘後兩人相距 210 公尺。" }
+              ]
+            },
+            {
+              id: "7-3-q4",
+              type: "number",
+              text: "4. 操場跑道 1 圈是 200 公尺，小平和小安分別以秒速 3 公尺和 2 公尺，同時從起點往反方向出發，幾秒鐘後兩人會相遇？",
+              unit: "秒鐘",
+              answer: 40,
+              hint: "兩人「反方向」跑，每 1 秒鐘兩人合起來跑的距離是「速率和」，再看跑完 200 公尺要幾秒！",
+              steps: [
+                { label: "步驟 1：算 1 秒鐘共跑距離", text: "3 ＋ 2 ＝ 5（公尺）。" },
+                { label: "步驟 2：算相遇時間", text: "總距離 200 ÷ 5 ＝ 40（秒鐘）。" },
+                { label: "步驟 3：寫出答案", text: "40 秒鐘後兩人會相遇。" }
+              ]
+            }
+          ]
+        }
+      ];
+
+      const solvedSet = new Set();
+      const selectedChoices = {};
+
+      function speakText(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "zh-TW";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function updateProgress() {
+        const total = solvedSet.size;
+        document.getElementById("solved-count").textContent = total;
+        document.getElementById("progress-fill").style.width = `${(total / 12) * 100}%`;
+
+        if (total === 12) {
+          document.getElementById("star-display").textContent = "🎉 太棒了！12 顆星全數達成！";
+        } else {
+          document.getElementById("star-display").textContent = `已獲得 ${total} 顆星 ⭐`;
+        }
+
+        UNITS.forEach((u) => {
+          const count = u.questions.filter((q) => solvedSet.has(q.id)).length;
+          document.getElementById(`badge-${u.id}`).textContent = `${count}/4`;
+        });
+      }
+
+      function renderApp() {
+        const root = document.getElementById("app-content");
+        root.innerHTML = "";
+
+        UNITS.forEach((unit, idx) => {
+          const panel = document.createElement("section");
+          panel.className = `unit-panel ${idx === 0 ? "active" : ""}`;
+          panel.id = `panel-${unit.id}`;
+
+          // 1. Key formulas + video card
+          const videoCard = document.createElement("div");
+          videoCard.className = "card";
+          videoCard.innerHTML = `
+            <h2 class="section-title">
+              <span class="pill">動畫解說</span>
+              <span>${unit.title}｜重點例題影片</span>
+            </h2>
+            <div class="video-wrapper">
+              <video controls playsinline preload="metadata" src="${unit.video}"></video>
+            </div>
+            <div class="formula-strip">
+              ${unit.formulas.map((f) => `<div class="formula-chip">${f}</div>`).join("")}
+            </div>
+            <h3 style="margin: 20px 0 10px; font-size: 1.05rem; color: #334155;">📺 影片例題重點回顧</h3>
+            <div class="examples-grid">
+              ${unit.examples
+                .map(
+                  (ex) => `
+                <div class="example-mini">
+                  <strong>${ex.title}</strong>
+                  <div>${ex.desc}</div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `;
+          panel.appendChild(videoCard);
+
+          // 2. Practice Questions
+          const practiceHeader = document.createElement("div");
+          practiceHeader.style.margin = "8px 0 14px";
+          practiceHeader.innerHTML = `
+            <h2 class="section-title">
+              <span class="pill pill-amber">互動練習</span>
+              <span>${unit.title}｜4 題實戰練習（附解題步驟）</span>
+            </h2>
+          `;
+          panel.appendChild(practiceHeader);
+
+          unit.questions.forEach((q) => {
+            const qCard = document.createElement("div");
+            qCard.className = "question-card";
+            qCard.id = `card-${q.id}`;
+
+            let inputHtml = "";
+            if (q.type === "number") {
+              inputHtml = `
+                <div class="answer-row">
+                  <input type="number" step="any" class="ans-input" id="input-${q.id}" placeholder="輸入數字" />
+                  <span class="unit-label">${q.unit}</span>
+                </div>
+              `;
+            } else {
+              inputHtml = `
+                <div class="choice-group" id="choices-${q.id}">
+                  ${q.choices
+                    .map(
+                      (c) =>
+                        `<button type="button" class="choice-btn" data-qid="${q.id}" data-val="${c}">${c}</button>`
+                    )
+                    .join("")}
+                </div>
+              `;
+            }
+
+            qCard.innerHTML = `
+              <div class="q-header">
+                <span class="q-num">練習題</span>
+                <button type="button" class="speak-btn" data-speak="${q.text}">🔊 唸題目</button>
+              </div>
+              <div class="q-text">${q.text}</div>
+              ${inputHtml}
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" class="btn btn-primary" data-check="${q.id}">送出答案</button>
+                <button type="button" class="btn btn-hint" data-hint="${q.id}">💡 看解題提示</button>
+                <button type="button" class="btn btn-steps" data-steps="${q.id}">📖 解題步驟與方法</button>
+              </div>
+              <div class="feedback" id="fb-${q.id}"></div>
+              <div class="hint-box" id="hint-${q.id}">💡 小提示：${q.hint}</div>
+              <div class="steps-box" id="steps-${q.id}">
+                <h4>📝 詳細解題步驟與方法</h4>
+                ${q.steps
+                  .map(
+                    (s) => `
+                  <div class="step-item">
+                    <span class="step-badge">${s.label}</span>
+                    <span>${s.text}</span>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            `;
+            panel.appendChild(qCard);
+          });
+
+          root.appendChild(panel);
+        });
+      }
+
+      function findQuestion(qid) {
+        for (const u of UNITS) {
+          const found = u.questions.find((q) => q.id === qid);
+          if (found) return found;
+        }
+        return null;
+      }
+
+      document.addEventListener("click", (e) => {
+        const tabBtn = e.target.closest(".tab-btn");
+        if (tabBtn) {
+          const uid = tabBtn.dataset.unit;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".unit-panel").forEach((p) => p.classList.remove("active"));
+          tabBtn.classList.add("active");
+          document.getElementById(`panel-${uid}`).classList.add("active");
+          // Pause playing videos when switching tabs
+          document.querySelectorAll("video").forEach((v) => v.pause());
+          return;
+        }
+
+        const speakBtn = e.target.closest(".speak-btn");
+        if (speakBtn) {
+          speakText(speakBtn.dataset.speak);
+          return;
+        }
+
+        const choiceBtn = e.target.closest(".choice-btn");
+        if (choiceBtn) {
+          const qid = choiceBtn.dataset.qid;
+          const val = choiceBtn.dataset.val;
+          selectedChoices[qid] = val;
+          document
+            .querySelectorAll(`#choices-${qid} .choice-btn`)
+            .forEach((b) => b.classList.remove("selected"));
+          choiceBtn.classList.add("selected");
+          return;
+        }
+
+        const hintBtn = e.target.closest("[data-hint]");
+        if (hintBtn) {
+          const box = document.getElementById(`hint-${hintBtn.dataset.hint}`);
+          box.style.display = box.style.display === "block" ? "none" : "block";
+          return;
+        }
+
+        const stepsBtn = e.target.closest("[data-steps]");
+        if (stepsBtn) {
+          const box = document.getElementById(`steps-${stepsBtn.dataset.steps}`);
+          box.style.display = box.style.display === "block" ? "none" : "block";
+          return;
+        }
+
+        const checkBtn = e.target.closest("[data-check]");
+        if (checkBtn) {
+          const qid = checkBtn.dataset.check;
+          const q = findQuestion(qid);
+          const fb = document.getElementById(`fb-${qid}`);
+          const stepsBox = document.getElementById(`steps-${qid}`);
+          let isCorrect = false;
+
+          if (q.type === "number") {
+            const raw = document.getElementById(`input-${qid}`).value.trim();
+            if (raw === "") {
+              fb.className = "feedback err";
+              fb.textContent = "請先輸入數字答案喔！";
+              return;
+            }
+            const num = Number(raw);
+            isCorrect = Math.abs(num - q.answer) < 1e-6;
+          } else {
+            const chosen = selectedChoices[qid];
+            if (!chosen) {
+              fb.className = "feedback err";
+              fb.textContent = "請先點選一個答案喔！";
+              return;
+            }
+            isCorrect = chosen === q.answer;
+          }
+
+          if (isCorrect) {
+            fb.className = "feedback ok";
+            fb.textContent = "🎉 答對了！觀念非常清楚，獲得 1 顆星 ⭐";
+            document.getElementById(`card-${qid}`).classList.add("solved");
+            stepsBox.style.display = "block";
+            solvedSet.add(qid);
+            updateProgress();
+          } else {
+            fb.className = "feedback err";
+            fb.textContent = "再想想看喔！可以點「💡 看解題提示」或「📖 解題步驟與方法」來幫忙。";
+          }
+        }
+      });
+
+      renderApp();
+      updateProgress();
+    </script>
+  </body>
+</html>
